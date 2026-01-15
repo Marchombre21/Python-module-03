@@ -27,7 +27,8 @@ def parsing_inputs(values: str) -> tuple:
         try:
             numbers[i] = int(number)
         except ValueError:
-            raise ValueError(f"I typed {number} instead of a number")
+            raise ValueError(f"I typed {number} instead of "
+                             "'<number>,<number>,<number>'")
     tup = (tuple(numbers))
     print(f"Parsed position: {tup}")
     return tup

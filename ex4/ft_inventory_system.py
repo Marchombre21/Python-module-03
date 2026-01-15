@@ -48,7 +48,8 @@ class Player:
                       rarity: str):
         item_name = name.capitalize()
         if type not in self.__inventory:
-            raise InventoryError("No category with this name in inventory")
+            raise InventoryError("No category with this name"
+                                 f"({type}) in inventory")
         if self._check_presence(type, item_name):
             self.__inventory[type][item_name]["quantity"] += quantity
         else:
@@ -209,7 +210,7 @@ def main():
         bob.display_inventory()
         alice.inventory_report()
         compare_inventories(alice, bob)
-    except CategoryError as e:
+    except InventoryError as e:
         print(e)
 
 

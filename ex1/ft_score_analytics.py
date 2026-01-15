@@ -14,14 +14,14 @@ import sys
 
 
 def check_input(value: str) -> int:
-    try:
-        number = int(value)
-        if number > 9999:
-            raise ValueError(f"Score cannot exceed 9999 ({number}) so "
-                             "he isn't recorded")
-    except ValueError:
-        raise ValueError(f"oops, I typed {value} instead of a number so "
-                         "it's not recorded")
+    for char in value:
+        if char not in "0123456789":
+            raise ValueError(f"oops, I typed {value} instead of a number so "
+                             "it's not recorded")
+    number = int(value)
+    if number > 9999:
+        raise ValueError(f"Score cannot exceed 9999 ({number}) so "
+                         "he isn't recorded")
     return number
 
 
